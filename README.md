@@ -261,7 +261,7 @@ Os links abrem sem login (deployment AWS do LangSmith):
   - #2, bug simples (e-mail sem @): https://aws.smith.langchain.com/public/74bd3af3-135f-4b41-9ed9-6144bd4b3772/r
   - #9, bug médio (cálculo de desconto): https://aws.smith.langchain.com/public/86698fe1-6a31-4538-ba07-9c715b978e5e/r
   - #14, bug complexo (relatórios gerenciais): https://aws.smith.langchain.com/public/b6d4c060-1336-4a58-ac4a-708d30206cb9/r
-- **Prompt no Hub:** `bug_to_user_story_v2`, commit final `ab3240ab`, ainda **privado** porque o workspace não tem handle. O push público pelo SDK falhou com `Cannot create a public prompt without first creating a LangChain Hub handle`. Depois de criado o handle, o endereço será `https://aws.smith.langchain.com/hub/<handle>/bug_to_user_story_v2`.
+- **Prompt no Hub (público):** `pollytheparrot/bug_to_user_story_v2`, commit final `ab3240ab`: https://aws.smith.langchain.com/hub/pollytheparrot/bug_to_user_story_v2. O push público pelo SDK falhou enquanto o workspace não tinha handle (`Cannot create a public prompt without first creating a LangChain Hub handle`); o handle `pollytheparrot` foi criado na interface do LangSmith e o prompt foi tornado público ali, sem mudar o conteúdo.
 
 Saída do `evaluate.py` na rodada final (iteração 2):
 
@@ -286,8 +286,8 @@ Métricas Base:
 ✅ STATUS: APROVADO - Todas as métricas >= 0.8
 ```
 
-O prefixo `-/` é o workspace atual (sem handle). Com o handle configurado, o mesmo
-prompt aparece como `<handle>/bug_to_user_story_v2`.
+O prefixo `-/` é o workspace atual: a rodada final foi feita antes de o handle existir.
+Com o handle `pollytheparrot`, o mesmo prompt é `pollytheparrot/bug_to_user_story_v2`.
 
 ### Tabela comparativa: v1 vs v2
 
@@ -357,21 +357,49 @@ Critérios de Aceitação:
 | Bugs médios e complexos | estrutura variável, componentes inventados | seções fixas por complexidade, só fatos do relato | Skeleton of Thought + regra 6 |
 
 No bug #9 (médio), por exemplo, o v2 coloca a regra correta nos critérios, a conta
-passo a passo em "Exemplo de Cálculo" (R$ 1.500 − R$ 150 = R$ 1.350) e o comportamento
-atual em "Contexto Técnico", tudo com os valores do relato (ver trace #9 acima).
+passo a passo em "Exemplo de Cálculo" (R$ 1.500 − R$ 150 Capturas do LangSmith (deployment AWS), em `docs/evidencias/`.
 
-### Screenshots
+1. Dataset de avaliação com os 15 exemplos (aba **Examples**):
 
-> **⚠️ PENDENTE (adicionar antes da entrega):** capturas de tela do LangSmith, em
-> `https://aws.smith.langchain.com` com a conta do desafio. Salve em `docs/evidencias/`
-> (a pasta `screenshots/` está no `.gitignore` do repositório base) e substitua esta
-> nota pelas imagens:
->
-> 1. `01-dataset-15-exemplos.png`: **Datasets & Experiments** › `mba-ia-pull-evaluation-prompt-eval` › aba **Examples**, mostrando os 15 exemplos.
-> 2. `02-experimento-v2-final.png`: o mesmo dataset › aba **Experiments**, com a linha `--bug_to_user_story_v2-19d4aa87` e as colunas de média das 5 métricas (todas ≥ 0.8).
-> 3. `03-comparacao-v1-v2.png`: na aba **Experiments**, selecione `--bug_to_user_story_v1-3cfada70` e `--bug_to_user_story_v2-19d4aa87` e clique em **Compare**.
-> 4. `04-trace-2.png`, `05-trace-9.png`, `06-trace-14.png`: cada um dos 3 links públicos de trace acima, com o template renderizado (system e user) e a resposta.
-> 5. `07-prompt-hub.png`: depois de criar o handle, **Prompts** › `bug_to_user_story_v2` público, mostrando descrição, tags e técnicas.
+   ![Dataset com os 15 exemplos](docs/evidencias/01-dataset-15-exemplos.png)
+
+2. Experimentos (aba **Experiments**). A rodada final é a **#5 `--bug_to_user_story_v2-19d4aa87`**
+   (Clarity 0.92, Correctness 0.89, F1 0.89, Helpfulness 0.90, Precision 0.89) e a do v1 é a #4.
+   A #3 é a iteração 1 e a #6 é a iteração 3. A #7 é a iteração 4: as 15 respostas foram
+   geradas, mas a cota diária acabou antes dos juízes, e só 2 exemplos receberam nota, por isso
+   as médias dela não são comparáveis. As #1 e #2 são rodadas interrompidas.
+
+   ![Experimentos do dataset](docs/evidencias/02-experimento-v2-final.png)
+
+3. Comparação v1 x v2: **⚠️ PENDENTE** `03-comparacao-v1-v2.png` (na aba **Experiments**,
+   selecionar a #4 `--bug_to_user_story_v1-3cfada70` e a #5 `--bug_to_user_story_v2-19d4aa87` e
+   clicar em **Compare**).
+
+4. Traces do experimento final, com a entrada, a resposta e as notas:
+
+   - #2, bug simples (e-mail sem @):
+
+     ![Trace do exemplo #2](docs/evidencias/04-trace-2.png)
+
+   - #9, bug médio (cálculo de desconto):
+
+     ![Trace do exemplo #9](docs/evidencias/05-trace-9.png)
+
+   - #14, bug complexo (relatórios gerenciais), em quatro partes para mostrar a entrada e a resposta inteiras:
+
+     ![Trace do exemplo #14, parte 1](docs/evidencias/06-trace-14-1.png)
+     ![Trace do exemplo #14, parte 2](docs/evidencias/06-trace-14-2.png)
+     ![Trace do exemplo #14, parte 3](docs/evidencias/06-trace-14-3.png)
+     ![Trace do exemplo #14, parte 4](docs/evidencias/06-trace-14-4.png)
+
+5. Prompt público no Hub (`pollytheparrot/bug_to_user_story_v2`), com descrição, tags,
+   técnicas e histórico de commits, e o fim da página com a mensagem do usuário e o trecho
+   `client.pull_prompt("pollytheparrot/bug_to_user_story_v2")`:
+
+   ![Prompt público no Hub](docs/evidencias/07-prompt-hub.png)
+   ![Mensagem do usuário e código de uso](docs/evidencias/07-prompt-hub-2.png)
+
+-prompt-hub.png`: depois de criar o handle, **Prompts** › `bug_to_user_story_v2` público, mostrando descrição, tags e técnicas.
 
 ## C) Como Executar
 
