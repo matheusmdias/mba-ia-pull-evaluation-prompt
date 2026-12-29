@@ -242,8 +242,8 @@ Dois padrões ficaram estáveis em todas as rodadas e não são defeitos do prom
 - **Variação entre rodadas:** mudar uma regra altera levemente várias respostas, mesmo com `temperature=0`, e o juiz oscila cerca de ±0.05 por exemplo. Por isso cada mudança foi pequena e avaliada no conjunto inteiro.
 
 Duas execuções da iteração 1 foram interrompidas antes do fim (experimentos
-`--bug_to_user_story_v2-e8f69fe5` e `--bug_to_user_story_v2-458688c9`, com 1 e 3
-exemplos): requisições ao Gemini ficaram presas por mais de 6 minutos sem resposta. Foi
+`--bug_to_user_story_v2-e8f69fe5` e `--bug_to_user_story_v2-458688c9`, com 0 e 2
+dos 15 exemplos concluídos): requisições ao Gemini ficaram presas por mais de 6 minutos sem resposta. Foi
 isso que motivou o `src/run_with_timeout.py`. Elas continuam no dataset, incompletas.
 
 ## B) Resultados Finais
@@ -357,7 +357,12 @@ Critérios de Aceitação:
 | Bugs médios e complexos | estrutura variável, componentes inventados | seções fixas por complexidade, só fatos do relato | Skeleton of Thought + regra 6 |
 
 No bug #9 (médio), por exemplo, o v2 coloca a regra correta nos critérios, a conta
-passo a passo em "Exemplo de Cálculo" (R$ 1.500 − R$ 150 Capturas do LangSmith (deployment AWS), em `docs/evidencias/`.
+passo a passo em "Exemplo de Cálculo" (R$ 1.500 − R$ 150 = R$ 1.350) e o comportamento
+atual em "Contexto Técnico", tudo com os valores do relato (ver trace #9 acima).
+
+### Screenshots
+
+Capturas do LangSmith (deployment AWS), em `docs/evidencias/`.
 
 1. Dataset de avaliação com os 15 exemplos (aba **Examples**):
 
@@ -401,8 +406,6 @@ passo a passo em "Exemplo de Cálculo" (R$ 1.500 − R$ 150 Capturas do LangSmit
 
    ![Prompt público no Hub](docs/evidencias/07-prompt-hub.png)
    ![Mensagem do usuário e código de uso](docs/evidencias/07-prompt-hub-2.png)
-
--prompt-hub.png`: depois de criar o handle, **Prompts** › `bug_to_user_story_v2` público, mostrando descrição, tags e técnicas.
 
 ## C) Como Executar
 
