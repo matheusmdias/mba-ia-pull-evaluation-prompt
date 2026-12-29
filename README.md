@@ -371,9 +371,12 @@ passo a passo em "Exemplo de Cálculo" (R$ 1.500 − R$ 150 Capturas do LangSmit
 
    ![Experimentos do dataset](docs/evidencias/02-experimento-v2-final.png)
 
-3. Comparação v1 x v2: **⚠️ PENDENTE** `03-comparacao-v1-v2.png` (na aba **Experiments**,
-   selecionar a #4 `--bug_to_user_story_v1-3cfada70` e a #5 `--bug_to_user_story_v2-19d4aa87` e
-   clicar em **Compare**).
+3. Comparação v1 x v2 (#4 `--bug_to_user_story_v1-3cfada70` como A, #5
+   `--bug_to_user_story_v2-19d4aa87` como B, 15 exemplos avaliados em cada uma): notas por
+   exemplo e, na segunda captura, latência, tokens e custo.
+
+   ![Comparação v1 x v2: notas](docs/evidencias/03-comparacao-v1-v2.png)
+   ![Comparação v1 x v2: latência, tokens e custo](docs/evidencias/03-comparacao-v1-v2-2.png)
 
 4. Traces do experimento final, com a entrada, a resposta e as notas:
 
